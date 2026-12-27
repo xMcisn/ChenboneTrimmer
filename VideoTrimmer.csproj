@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>VideoTrimmer</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <!-- Optional: drop ffmpeg.exe into an "ffmpeg" folder next to this file and it will be copied to the output. -->
+  <ItemGroup>
+    <None Include="ffmpeg\ffmpeg.exe" Condition="Exists('ffmpeg\ffmpeg.exe')" Link="ffmpeg.exe" CopyToOutputDirectory="PreserveNewest" />
+    <Resource Include="app.ico"/>
+  </ItemGroup>
+</Project>

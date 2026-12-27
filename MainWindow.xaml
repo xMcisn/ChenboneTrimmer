@@ -1,0 +1,103 @@
+<Window x:Class="VideoTrimmer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:VideoTrimmer.Controls"
+        Title="Chenbone Trimmer" Icon="/app.ico" Height="720" Width="1000" MinWidth="760" MinHeight="560"
+        WindowStartupLocation="CenterScreen" Closing="Window_Closing" PreviewKeyDown="Window_PreviewKeyDown">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="12,4" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="MinWidth" Value="70" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Width" Value="110" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Margin" Value="4,0,6,0" />
+            <Setter Property="FontFamily" Value="Consolas" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel Margin="10">
+        <!-- Top: file selection -->
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <Button DockPanel.Dock="Left" Content="Open Video..." Command="{Binding OpenCommand}" />
+            <TextBlock Text="{Binding InputPath, TargetNullValue='No video loaded'}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        </DockPanel>
+
+        <!-- Bottom: timeline, trim controls, output -->
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <controls:TrimTimeline x:Name="Timeline" IsEnabled="{Binding HasVideo}"
+                                   Maximum="{Binding DurationSeconds}" FrameDuration="{Binding FrameDuration}"
+                                   SelectionStart="{Binding StartSeconds}" SelectionEnd="{Binding EndSeconds}"
+                                   ScrubRequested="Timeline_ScrubRequested" />
+            <TextBlock Foreground="{x:Static SystemColors.GrayTextBrush}" FontSize="11" Margin="0,2,0,0"
+                       Text="Drag the gold handles to trim  •  Click or drag the track to scrub  •  Hold Shift while dragging for fine control  •  ←/→ step one frame (Shift = 1 s)" />
+
+            <DockPanel Margin="0,6,0,0" IsEnabled="{Binding HasVideo}">
+                <TextBlock DockPanel.Dock="Right" Text="{Binding PositionText}" FontFamily="Consolas" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="PlayButton" Content="Play" Click="PlayButton_Click" />
+                    <Button Content="Preview Clip" Click="PreviewClip_Click" ToolTip="Play from Start to End" />
+                    <Button Content="◀ Frame" Click="PrevFrame_Click" ToolTip="Step back one frame (←)" />
+                    <Button Content="Frame ▶" Click="NextFrame_Click" ToolTip="Step forward one frame (→)" />
+                    <Button Content="Go to Start" Click="GoToStart_Click" />
+                    <Button Content="Go to End" Click="GoToEnd_Click" />
+                </StackPanel>
+            </DockPanel>
+
+            <GroupBox Header="Trim" Margin="0,10,0,0" Padding="8" IsEnabled="{Binding HasVideo}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Start" VerticalAlignment="Center" />
+                        <TextBox Text="{Binding StartInput, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsIdle}"
+                                 ToolTip="Type a time (hh:mm:ss.fff, mm:ss or seconds) and click Set Start or press Enter. Leave it unchanged to use the playhead.">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding SetStartCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                        <Button Content="Set Start" Command="{Binding SetStartCommand}" Margin="0,0,18,0" />
+
+                        <TextBlock Text="End" VerticalAlignment="Center" />
+                        <TextBox Text="{Binding EndInput, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsIdle}"
+                                 ToolTip="Type a time (hh:mm:ss.fff, mm:ss or seconds) and click Set End or press Enter. Leave it unchanged to use the playhead.">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding SetEndCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                        <Button Content="Set End" Command="{Binding SetEndCommand}" Margin="0,0,18,0" />
+
+                        <TextBlock Text="{Binding ClipLengthText}" VerticalAlignment="Center" FontFamily="Consolas" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,10,0,0" IsEnabled="{Binding IsIdle}">
+                        <StackPanel IsEnabled="{Binding IsOriginalSize}">
+                            <RadioButton GroupName="TrimMode" Content="Lossless – original quality, no re-encode (start snaps to the nearest keyframe)" IsChecked="{Binding IsLossless}" Margin="0,0,0,4" />
+                            <RadioButton GroupName="TrimMode" Content="Frame-accurate – exact start frame, video re-encoded at visually lossless settings (slower)" IsChecked="{Binding IsFrameAccurate}" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBlock Text="Output size:" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <RadioButton GroupName="OutputSize" Content="Original" IsChecked="{Binding IsOriginalSize}" Margin="0,0,14,0" />
+                            <RadioButton GroupName="OutputSize" Content="720p (MP4)" IsChecked="{Binding Is720p}" Margin="0,0,14,0" />
+                            <RadioButton GroupName="OutputSize" Content="480p (MP4)" IsChecked="{Binding Is480p}" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <DockPanel Margin="0,10,0,0">
+                <Button DockPanel.Dock="Left" Content="Trim &amp; Save..." Command="{Binding TrimCommand}" FontWeight="SemiBold" />
+                <Button DockPanel.Dock="Left" Content="Cancel" Command="{Binding CancelCommand}" />
+                <ProgressBar Value="{Binding Progress, Mode=OneWay}" Maximum="100" Height="18" Margin="6,0,0,0" />
+            </DockPanel>
+            <TextBlock Text="{Binding Status}" Margin="0,6,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- Center: preview -->
+        <Border Background="Black">
+            <MediaElement x:Name="Player" LoadedBehavior="Manual" UnloadedBehavior="Close" ScrubbingEnabled="True" IsMuted="True" Stretch="Uniform"
+              MediaOpened="Player_MediaOpened" MediaEnded="Player_MediaEnded" MediaFailed="Player_MediaFailed" />
+        </Border>
+    </DockPanel>
+</Window>
