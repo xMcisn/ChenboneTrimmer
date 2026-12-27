@@ -26,6 +26,8 @@ namespace VideoTrimmer.Controls
 
         /// <summary>Raised whenever the user moves the playhead or a handle. The argument is the time (seconds) to show in the preview.</summary>
         public event EventHandler<double>? ScrubRequested;
+        public event EventHandler? ScrubStarted;
+        public event EventHandler? ScrubCompleted;
 
         public bool IsDragging => _drag != DragTarget.None;
 
@@ -170,6 +172,7 @@ namespace VideoTrimmer.Controls
             _lastX = p.X;
             _wasFine = false;
             CaptureMouse();
+            ScrubStarted?.Invoke(this, EventArgs.Empty);
             if (_drag == DragTarget.Playhead) ApplyDrag();
             InvalidateVisual();
             e.Handled = true;
@@ -213,8 +216,11 @@ namespace VideoTrimmer.Controls
         protected override void OnLostMouseCapture(MouseEventArgs e)
         {
             base.OnLostMouseCapture(e);
+            if (_drag == DragTarget.None) return;
+
             _drag = DragTarget.None;
             InvalidateVisual();
+            ScrubCompleted?.Invoke(this, EventArgs.Empty);
         }
 
         protected override void OnMouseLeave(MouseEventArgs e)

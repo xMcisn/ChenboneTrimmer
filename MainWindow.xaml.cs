@@ -14,6 +14,7 @@ namespace VideoTrimmer
         private readonly MainViewModel _vm;
         private readonly DispatcherTimer _timer;
         private bool _isPlaying, _previewAvailable;
+        private bool _resumeAfterScrub;
 
         public MainWindow(MainViewModel vm)
         {
@@ -93,6 +94,27 @@ namespace VideoTrimmer
             TimeSpan pos = TimeSpan.FromSeconds(seconds);
             if (_previewAvailable) Player.Position = pos;
             _vm.CurrentPosition = pos;
+        }
+        // Pause (and mute) for the whole drag so only one seek happens before playback resumes.
+        private void Timeline_ScrubStarted(object? sender, EventArgs e)
+        {
+            _resumeAfterScrub = _isPlaying;
+            if (!_isPlaying) return;
+
+            Player.Pause();
+            SetPlaying(false);
+        }
+
+        private void Timeline_ScrubCompleted(object? sender, EventArgs e)
+        {
+            if (!_resumeAfterScrub || !_previewAvailable) return;
+            _resumeAfterScrub = false;
+
+            // Released on the End marker: stay paused there.
+            if (_vm.CurrentPosition.TotalSeconds >= _vm.EndTime.TotalSeconds - _vm.FrameDuration / 2) return;
+
+            Player.Play();
+            SetPlaying(true);
         }
 
         private void PlayButton_Click(object sender, RoutedEventArgs e)

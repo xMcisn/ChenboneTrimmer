@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VideoTrimmer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e0dce2719a7a59bd1e360e3909e08f3abf452009")]
 [assembly: System.Reflection.AssemblyProductAttribute("VideoTrimmer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VideoTrimmer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

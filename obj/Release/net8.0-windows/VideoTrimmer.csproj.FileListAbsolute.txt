@@ -21,3 +21,4 @@ C:\Users\Mark\Documents\GitHub\ChenboneTrimmer\obj\Release\net8.0-windows\VideoT
 C:\Users\Mark\Documents\GitHub\ChenboneTrimmer\obj\Release\net8.0-windows\VideoTrimmer.genruntimeconfig.cache
 C:\Users\Mark\Documents\GitHub\ChenboneTrimmer\obj\Release\net8.0-windows\ref\VideoTrimmer.dll
 C:\Users\Mark\Documents\GitHub\ChenboneTrimmer\obj\Release\net8.0-windows\VideoTri.B1D6CE17.Up2Date
+C:\Users\Mark\Documents\GitHub\ChenboneTrimmer\obj\Release\net8.0-windows\VideoTrimmer.sourcelink.json

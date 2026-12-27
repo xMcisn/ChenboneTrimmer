@@ -28,9 +28,10 @@
         <!-- Bottom: timeline, trim controls, output -->
         <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
             <controls:TrimTimeline x:Name="Timeline" IsEnabled="{Binding HasVideo}"
-                                   Maximum="{Binding DurationSeconds}" FrameDuration="{Binding FrameDuration}"
-                                   SelectionStart="{Binding StartSeconds}" SelectionEnd="{Binding EndSeconds}"
-                                   ScrubRequested="Timeline_ScrubRequested" />
+                       Maximum="{Binding DurationSeconds}" FrameDuration="{Binding FrameDuration}"
+                       SelectionStart="{Binding StartSeconds}" SelectionEnd="{Binding EndSeconds}"
+                       ScrubRequested="Timeline_ScrubRequested"
+                       ScrubStarted="Timeline_ScrubStarted" ScrubCompleted="Timeline_ScrubCompleted" />
             <TextBlock Foreground="{x:Static SystemColors.GrayTextBrush}" FontSize="11" Margin="0,2,0,0"
                        Text="Drag the gold handles to trim  •  Click or drag the track to scrub  •  Hold Shift while dragging for fine control  •  ←/→ step one frame (Shift = 1 s)" />
 
